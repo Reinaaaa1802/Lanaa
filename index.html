@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Estetik</title>  <!-- Base Font -->  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">  <style>
+    /* === OPTIONAL: kalau kamu punya file font .ttf/.otf, taruh di folder yg sama lalu aktifkan ini ===
+    @font-face {
+      font-family: 'ElegantInk';
+      src: url('ElegantInk.ttf');
+    }
+    @font-face {
+      font-family: 'Vinchand';
+      src: url('Vinchand.ttf');
+    }
+    @font-face {
+      font-family: 'PeaRoxygirl';
+      src: url('PeaRoxygirl.ttf');
+    }
+    */
+
+    :root {
+      --bg: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      --accent: #a855f7;
+      --text: #e5e7eb;
+      --soft: #c4b5fd;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'ElegantInk', cursive;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 26px;
+      letter-spacing: 1px;
+      /* FONT MERAH */
+      font-family: 'ElegantInk', cursive;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+      margin-top: 0;
+      color: var(--soft);
+      /* FONT KUNING */
+      font-family: 'Vinchand', cursive;
+      font-size: 22px;
+    }
+
+    input, textarea {
+      width: 100%;
+      margin-bottom: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      outline: none;
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+      /* FONT HIJAU */
+      font-family: 'PeaRoxygirl', cursive;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #aaa;
+    }
+
+    button {
+      background: linear-gradient(135deg, #a855f7, #6366f1);
+      border: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
+
+    .post {
+      margin-top: 15px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    img {
+      width: 100%;
+      border-radius: 15px;
+      margin-top: 10px;
+    }
+
+    .title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #ddd6fe;
+    }
+
+    .content {
+      margin-top: 5px;
+      line-height: 1.6;
+      color: #d1d5db;
+    }
+
+  </style></head>
+<body><header>
+  LanaaCompanyLtd.
+</header><div class="container">  <div class="card">
+    <h2>Buat Postingan</h2>
+    <input type="text" id="title" placeholder="Judul...">
+    <textarea id="content" rows="4" placeholder="Tulis sesuatu..."></textarea>
+    <input type="file" id="image">
+    <button onclick="addPost()">Posting</button>
+  </div>  <div id="posts"></div></div><script>
+  function addPost() {
+    const title = document.getElementById('title').value;
+    const content = document.getElementById('content').value;
+    const imageInput = document.getElementById('image');
+
+    if (!title && !content && imageInput.files.length === 0) {
+      alert('Isi dulu sesuatu 😅');
+      return;
+    }
+
+    const postDiv = document.createElement('div');
+    postDiv.className = 'card post';
+
+    let html = '';
+    if (title) html += `<div class="title">${title}</div>`;
+    if (content) html += `<div class="content">${content}</div>`;
+
+    if (imageInput.files[0]) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        postDiv.innerHTML = html;
+        const img = document.createElement('img');
+        img.src = e.target.result;
+        postDiv.appendChild(img);
+        document.getElementById('posts').prepend(postDiv);
+      }
+      reader.readAsDataURL(imageInput.files[0]);
+    } else {
+      postDiv.innerHTML = html;
+      document.getElementById('posts').prepend(postDiv);
+    }
+
+    document.getElementById('title').value = '';
+    document.getElementById('content').value = '';
+    imageInput.value = '';
+  }
+</script></body>
+</html>
